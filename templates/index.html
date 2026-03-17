@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl mb-8">¡Bienvenido a la Pizzería!</h1>
+    <p class="text-lg leading-8 text-gray-600 max-w-2xl mx-auto mb-10">
+        Gestiona los pedidos de tu pizzería de manera fácil y rápida. Registra nuevos pedidos, agrega pizzas y consulta tus ventas por día o mes.
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-x-6">
+        <a href="{{ url_for('nuevo_pedido') }}" class="rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+            Hacer un Pedido
+        </a>
+        <a href="{{ url_for('consultas') }}" class="rounded-md bg-gray-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-gray-700">
+            Ver Reportes
+        </a>
+    </div>
+</div>
+{% endblock %}

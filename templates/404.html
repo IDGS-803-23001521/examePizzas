@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dist/output.css') }}">
+</head>
+<body class="bg-gray-100">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="text-center">
+            <h1 class="text-9xl font-bold text-blue-600">404</h1>
+            <p class="text-2xl font-semibold text-gray-700 mt-4">¡Oops! Página no encontrada</p>
+            <p class="text-gray-500 mt-2">La página que buscas no existe o fue movida.</p>
+            <a href="{{ url_for('index') }}" class="inline-block mt-6 px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Volver al Inicio
+            </a>
+        </div>
+    </div>
+</body>
+</html>
