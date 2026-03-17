@@ -8,7 +8,6 @@
     </h2>
 
     {% if etapa == 'cliente' %}
-        <!-- Formulario de Cliente con calendario -->
         <div class="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
             <form method="POST" action="{{ url_for('nuevo_pedido') }}" novalidate>
                 {{ form.csrf_token }}
@@ -41,9 +40,7 @@
         </div>
 
     {% else %}
-        <!-- Diseño de dos columnas como en la imagen -->
         <div class="flex flex-col lg:flex-row gap-6">
-            <!-- Columna izquierda: Formulario de Pizza -->
             <div class="lg:w-1/2">
                 <div class="bg-white shadow-md rounded-lg p-6">
                     <h3 class="text-lg font-semibold mb-4">Agregar Pizza</h3>
@@ -51,7 +48,6 @@
                     <form method="POST" action="{{ url_for('armar_pedido') }}" id="pizzaForm">
                         {{ form.csrf_token }}
                         
-                        <!-- Tamaño Pizza con Radio Buttons -->
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Tamaño Pizza</label>
                             <div class="space-y-2">
@@ -70,7 +66,6 @@
                             </div>
                         </div>
                         
-                        <!-- Ingredientes con Checkboxes y precios -->
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Ingredientes</label>
                             <div class="space-y-2">
@@ -89,7 +84,6 @@
                             </div>
                         </div>
                         
-                        <!-- Número de Pizzas y Botón Agregar -->
                         <div class="flex items-end gap-4">
                             <div class="flex-1">
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Num. de Pizzas.</label>
@@ -105,9 +99,7 @@
                 </div>
             </div>
             
-            <!-- Columna derecha: Tabla de Detalle y Ventas del Día -->
             <div class="lg:w-1/2">
-                <!-- Tabla de Detalle del Pedido Actual -->
                 <div class="bg-white shadow-md rounded-lg p-6 mb-6">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
@@ -144,7 +136,6 @@
                         </tbody>
                     </table>
                     
-                    <!-- Botón Terminar -->
                     {% if detalles %}
                     <div class="mt-4 flex justify-end">
                         <form method="POST" action="{{ url_for('armar_pedido') }}">
@@ -157,7 +148,6 @@
                     {% endif %}
                 </div>
                 
-                <!-- Ventas del Día -->
                 <div class="bg-white shadow-md rounded-lg p-6">
                     <h3 class="text-lg font-semibold mb-4">Ventas del día ({{ session.get('cliente_data', {}).get('fecha', 'fecha seleccionada') }})</h3>
                     
@@ -179,6 +169,6 @@
                 </div>
             </div>
         </div>
-    {% endif %}  <!-- Este endif cierra el if inicial de etapa -->
+    {% endif %} 
 </div>
 {% endblock %}

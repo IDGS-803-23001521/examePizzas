@@ -158,7 +158,7 @@ def armar_pedido():
             
             session.pop('pedido_temporal', None)
             session.pop('cliente_data', None)
-            flash(f'✅ Pedido #{pedido.id_pedido} terminado. Total a pagar: ${total_pedido}', 'success')
+            flash(f'Pedido #{pedido.id_pedido} terminado. Total a pagar: ${total_pedido}', 'success')
             return redirect(url_for('index'))
     
     total_actual = calcular_total_pedido(pedido_temporal)
@@ -192,14 +192,13 @@ def ventas_dia():
         dia_ingles = form.dia.data
         dia_consultado = dict(form.dia.choices).get(dia_ingles)
         
-        # Hacer join con Cliente para obtener el nombre
         ventas = db.session.query(Pedido, Cliente).join(
             Cliente, Pedido.id_cliente == Cliente.id_cliente
         ).filter(
             db.func.DAYNAME(Pedido.fecha) == dia_ingles
         ).all()
         
-        total_dia = sum(v[0].total for v in ventas)  # v[0] es el Pedido
+        total_dia = sum(v[0].total for v in ventas) 
         
         if not ventas:
             flash(f'No se encontraron ventas para los {dia_consultado}s.', 'info')
@@ -221,14 +220,13 @@ def ventas_mes():
         mes_num = int(form.mes.data)
         mes_consultado = dict(form.mes.choices).get(form.mes.data)
         
-        # Hacer join con Cliente para obtener el nombre
         ventas = db.session.query(Pedido, Cliente).join(
             Cliente, Pedido.id_cliente == Cliente.id_cliente
         ).filter(
             db.extract('month', Pedido.fecha) == mes_num
         ).all()
         
-        total_mes = sum(v[0].total for v in ventas)  # v[0] es el Pedido
+        total_mes = sum(v[0].total for v in ventas) 
         
         if not ventas:
             flash(f'No se encontraron ventas para el mes de {mes_consultado}.', 'info')
